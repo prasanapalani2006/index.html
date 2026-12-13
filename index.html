@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NyayaAI — Indian LegalTech SaaS Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .font-serif-legal { font-family: 'Playfair Display', Georgia, serif; }
+    .legal-doc-paper {
+      font-family: 'Times New Roman', Times, serif;
+      line-height: 1.65;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-draft, #printable-draft * { visibility: visible; }
+      #printable-draft {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 24px;
+        background: white !important;
+        color: black !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-slate-950 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('landing')">
+        <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-lg shadow">⚖️</div>
+        <div>
+          <span class="font-bold text-lg tracking-tight">NyayaAI</span>
+          <span class="ml-2 text-[11px] uppercase tracking-wider bg-slate-800 text-amber-400 px-2 py-0.5 rounded font-semibold">India LegalTech</span>
+        </div>
+      </div>
+
+      <!-- Public Nav -->
+      <nav id="public-nav" class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <button onclick="switchView('landing')" class="hover:text-white transition">Platform</button>
+        <button onclick="scrollToSection('features-section')" class="hover:text-white transition">Capabilities</button>
+        <button onclick="scrollToSection('pricing-section')" class="hover:text-white transition">INR Pricing</button>
+        <button onclick="switchView('legal-info')" class="hover:text-white transition">Security & Privacy</button>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-3">
+        <select id="persona-switcher" onchange="switchPersona(this.value)" class="bg-slate-900 border border-slate-700 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-amber-400">
+          <option value="lawyer">Role: Independent Advocate</option>
+          <option value="firm">Role: Law Firm Partner</option>
+          <option value="student">Role: Law Student</option>
+          <option value="consultant">Role: Legal Consultant</option>
+          <option value="admin">Role: SaaS Admin</option>
+        </select>
+
+        <button id="launch-workspace-btn" onclick="switchView('workspace')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition shadow">
+          Open Workspace
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. LANDING PAGE VIEW ==================== -->
+  <main id="view-landing" class="block">
+    <!-- Hero -->
+    <section class="bg-slate-950 text-white py-16 sm:py-24 border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-amber-400 text-xs font-medium">
+            Updated for BNS 2023 • BNSS 2023 • BSA 2023 & Legacy Codes
+          </div>
+          <h1 class="font-serif-legal text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+            AI Legal Intelligence Built for <span class="text-amber-400">Indian Courts & Chambers.</span>
+          </h1>
+          <p class="text-slate-300 text-lg max-w-2xl leading-relaxed">
+            Draft court-ready plaints, legal notices, and bail applications; summarize multi-page judgments with page citations; query Bare Acts; and manage client dockets in one encrypted SaaS platform.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button onclick="switchView('workspace')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-3.5 rounded-xl text-sm shadow-lg transition">
+              Launch AI Legal Workspace →
+            </button>
+            <button onclick="scrollToSection('pricing-section')" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-medium px-6 py-3.5 rounded-xl text-sm transition">
+              View Plans (From ₹99/mo)
+            </button>
+          </div>
+          <p class="text-xs text-slate-400">
+            Zero-hallucination citation guardrails • Advocate review watermark on all drafts • Client data never used for model training
+          </p>
+        </div>
+
+        <!-- Hero Preview Card -->
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Live Capabilities Suite</span>
+            <span class="text-xs text-emerald-400">● Ready for Deployment</span>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+              <span class="text-lg">📜</span>
+              <div>
+                <div class="font-semibold text-white">17 Indian Legal Instruments</div>
+                <div class="text-xs text-slate-400">Plaint, Sec 138 Notice, Writ Petition, BNSS Bail, Deeds & Agreements with .DOC export.</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+              <span class="text-lg">📄</span>
+              <div>
+                <div class="font-semibold text-white">PDF Judgment Summariser & Q&A</div>
+                <div class="text-xs text-slate-400">Upload any SC/HC PDF judgment to extract Ratio Decidendi & ask page-cited questions.</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+              <span class="text-lg">📚</span>
+              <div>
+                <div class="font-semibold text-white">Bare Act AI & Student FILAC Mode</div>
+                <div class="text-xs text-slate-400">Compare IPC vs BNS 2023, generate 5/10/15-mark exam answers & FILAC briefs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features-section" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="font-serif-legal text-3xl font-bold text-slate-900">Complete Indian Legal Practice Stack</h2>
+        <p class="text-slate-600 mt-2">Tailored workflows for Law Students, Independent Advocates, Law Firms, and Legal Consultants.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-3">✍️</div>
+          <h3 class="font-bold text-lg text-slate-900">AI Document Drafting</h3>
+          <p class="text-sm text-slate-600 mt-1">Generates structured Indian pleadings and deeds, highlights missing particulars, cites applicable statutes, and exports to Word (.DOC) or PDF.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-3">⚖️</div>
+          <h3 class="font-bold text-lg text-slate-900">Case Law & Bare Act Engine</h3>
+          <p class="text-sm text-slate-600 mt-1">Search Supreme Court & High Court precedents, map IPC/CrPC/IEA sections to BNS/BNSS/BSA 2023, and verify citations via official court portals.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-3">🗂️</div>
+          <h3 class="font-bold text-lg text-slate-900">Chambers Docket & Student Studio</h3>
+          <p class="text-sm text-slate-600 mt-1">Manage clients, CNR numbers, and hearing dates—or switch to Law Student mode for FILAC briefs, flashcards, and university exam answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing-section" class="py-16 bg-slate-100 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <h2 class="font-serif-legal text-3xl font-bold text-slate-900">Transparent INR SaaS Plans</h2>
+            <p class="text-slate-600 mt-1">Razorpay UPI, Cards & NetBanking supported. 18% GST invoice generated automatically.</p>
+          </div>
+          <div class="inline-flex bg-white p-1 rounded-xl border border-slate-300">
+            <button id="bill-monthly-btn" onclick="setBillingCycle('monthly')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Monthly</button>
+            <button id="bill-yearly-btn" onclick="setBillingCycle('yearly')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600">Yearly (2 Months Free)</button>
+          </div>
+        </div>
+
+        <div id="pricing-cards-container" class="grid md:grid-cols-2 lg:grid-cols-5 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 text-xs border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>© 2026 NyayaAI LegalTech Pvt. Ltd. • Built for the Indian Legal Ecosystem.</div>
+        <div class="flex gap-6">
+          <button onclick="switchView('legal-info')" class="hover:text-white">Privacy Policy</button>
+          <button onclick="switchView('legal-info')" class="hover:text-white">Terms of Service</button>
+          <button onclick="switchView('workspace'); selectTab('billing')" class="hover:text-white">Billing & Razorpay</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== 2. LEGAL / PRIVACY / TERMS VIEW ==================== -->
+  <section id="view-legal-info" class="hidden max-w-4xl mx-auto px-4 py-12 space-y-8">
+    <button onclick="switchView('landing')" class="text-sm font-medium text-slate-600 hover:text-slate-900">← Back to Home</button>
+    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+      <h1 class="font-serif-legal text-3xl font-bold text-slate-900">Confidentiality, Security & Terms of Use</h1>
+      <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+        <p><strong>1. Advocate-Client Privilege & Data Isolation:</strong> All uploaded PDF judgments, client records, and drafted pleadings remain strictly isolated within your workspace. NyayaAI never trains foundation models on confidential client documents.</p>
+        <p><strong>2. Mandatory Advocate Review Disclaimer:</strong> All AI-generated drafts, statutory summaries, and research outputs are assistive first drafts only and do not constitute formal legal advice. A qualified Advocate enrolled with a State Bar Council must verify all pleadings, citations, and limitation periods prior to court filing.</p>
+        <p><strong>3. Payments & GST Compliance:</strong> Subscriptions are processed securely via Razorpay Payment Gateway in INR (+18% GST). You may upgrade, downgrade, or cancel at any time from the Subscription & Billing tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MAIN SAAS WORKSPACE VIEW ==================== -->
+  <div id="view-workspace" class="hidden min-h-[calc(100vh-4rem)] flex flex-col lg:flex-row">
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-64 bg-slate-900 text-slate-300 flex-shrink-0 border-r border-slate-800">
+      <div class="p-4 border-b border-slate-800">
+        <div class="text-xs uppercase tracking-wider text-slate-400">Active Workspace</div>
+        <div id="sidebar-user-name" class="font-semibold text-white mt-0.5">Adv. Aarav Sharma</div>
+        <div class="mt-1.5 flex items-center gap-2">
+          <span id="sidebar-plan-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Individual Lawyer • ₹499/mo</span>
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-1 text-sm">
+        <button onclick="selectTab('dashboard')" data-tab="dashboard" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+          <span>📊</span> Dashboard
+        </button>
+        <button onclick="selectTab('drafting')" data-tab="drafting" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+          <span>✍️</span> AI Legal Drafting
+        </button>
+        <button onclick="selectTab('pdf')" data-tab="pdf" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+          <span>📄</span> PDF Judgment Summariser
+        </button>
+        <button onclick="selectTab('bareact')" data-tab="bareact" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+          <span>📕</span> Bare Act AI Assistant
+        </button>
+        <button onclick="selectTab('caselaw')" data-tab="caselaw" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+          <span>⚖️</span> Case Law Research
+        </button>
+        <button onclick="selectTab('cases')" data-tab="cases" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+          <span>🗂️</span> Case Management
+        </button>
+        <button onclick="selectTab('student')" data-tab="student" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+          <span>🎓</span> Law Student FILAC Mode
+        </button>
+        <button onclick="selectTab('chatbot')" data-tab="chatbot" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+          <span>💬</span> Legal Research Chatbot
+        </button>
+        <div class="pt-3 mt-3 border-t border-slate-800 space-y-1">
+          <button onclick="selectTab('billing')" data-tab="billing" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+            <span>💳</span> Subscription & Razorpay
+          </button>
+          <button onclick="selectTab('admin')" data-tab="admin" class="nav-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left hover:bg-slate-800 transition">
+            <span>🛡️</span> Admin & Payment Config
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Content Area -->
+    <div class="flex-1 p-5 sm:p-8 overflow-y-auto max-w-6xl">
+
+      <!-- TAB: DASHBOARD -->
+      <div id="tab-dashboard" class="tab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 id="dash-welcome" class="text-2xl font-bold text-slate-900">Welcome back, Adv. Aarav Sharma</h1>
+            <p id="dash-subtitle" class="text-sm text-slate-600">High Court & District Litigation Workspace • BNS/BNSS/BSA 2023 Compliant</p>
+          </div>
+          <button onclick="selectTab('drafting')" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow">
+            + Draft New Legal Instrument
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500 uppercase">Saved Drafts</div>
+            <div id="stat-drafts" class="text-2xl font-bold text-slate-900 mt-1">4</div>
+            <div class="text-xs text-emerald-600 mt-1">Ready for Advocate Review</div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500 uppercase">Active Case Files</div>
+            <div id="stat-cases" class="text-2xl font-bold text-slate-900 mt-1">3</div>
+            <div class="text-xs text-slate-500 mt-1">Next hearing tracked</div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500 uppercase">Current SaaS Plan</div>
+            <div id="stat-plan" class="text-xl font-bold text-slate-900 mt-1">Individual Lawyer</div>
+            <button onclick="selectTab('billing')" class="text-xs text-amber-600 font-semibold hover:underline mt-1">Manage / Upgrade →</button>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500 uppercase">Payment Gateway</div>
+            <div id="stat-gateway" class="text-sm font-bold text-slate-900 mt-1.5">Razorpay Ready</div>
+            <button onclick="selectTab('admin')" class="text-xs text-slate-500 hover:underline mt-1">Configure Render URL →</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-3">Quick Launch Tools</h3>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <button onclick="selectTab('drafting')" class="p-3.5 rounded-xl border border-slate-200 hover:border-slate-900 text-left transition">
+                <div class="font-semibold">Legal Notice</div>
+                <div class="text-xs text-slate-500">Sec 138 NI Act / Civil</div>
+              </button>
+              <button onclick="selectTab('drafting')" class="p-3.5 rounded-xl border border-slate-200 hover:border-slate-900 text-left transition">
+                <div class="font-semibold">Bail Application</div>
+                <div class="text-xs text-slate-500">Sec 480 / 482 BNSS 2023</div>
+              </button>
+              <button onclick="selectTab('pdf')" class="p-3.5 rounded-xl border border-slate-200 hover:border-slate-900 text-left transition">
+                <div class="font-semibold">PDF Judgment AI</div>
+                <div class="text-xs text-slate-500">Extract Ratio & Citations</div>
+              </button>
+              <button onclick="selectTab('bareact')" class="p-3.5 rounded-xl border border-slate-200 hover:border-slate-900 text-left transition">
+                <div class="font-semibold">Bare Act Lookup</div>
+                <div class="text-xs text-slate-500">BNS / BNSS / BSA / CPC</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-3">Upcoming Court Hearings</h3>
+            <div id="dashboard-hearings-list" class="space-y-2.5 text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: AI LEGAL DRAFTING -->
+      <div id="tab-drafting" class="tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">AI Legal Document Drafting (Indian Law)</h1>
+          <p class="text-sm text-slate-600">Select from 17 Indian pleadings, deeds, and notices. Automatically flags missing details and enforces Advocate Review watermarks.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Left Form -->
+          <div class="lg:col-span-5 bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">1. Document / Instrument Type</label>
+              <select id="draft-type" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="Legal Notice (Section 138 NI Act)">Legal Notice (Section 138 NI Act)</option>
+                <option value="Civil Plaint (Recovery of Money)">Plaint (Civil Suit for Recovery)</option>
+                <option value="Written Statement (Order VIII Rule 1 CPC)">Written Statement (Order VIII Rule 1 CPC)</option>
+                <option value="Reply to Legal Notice">Reply Notice</option>
+                <option value="Affidavit (General / Evidence)">Affidavit</option>
+                <option value="Memorandum of Appeal (Section 96 CPC)">Memorandum of Appeal</option>
+                <option value="Writ Petition (Article 226 Constitution)">Writ Petition (Article 226)</option>
+                <option value="Bail Application (Section 480/482 BNSS 2023)">Bail Application (BNSS 2023)</option>
+                <option value="Temporary Injunction Application (Order XXXIX Rule 1 & 2 CPC)">Injunction Application (Order XXXIX CPC)</option>
+                <option value="Sale Deed (Immovable Property)">Sale Deed</option>
+                <option value="Residential / Commercial Lease Agreement">Lease Agreement</option>
+                <option value="Gift Deed (Section 122 TPA)">Gift Deed</option>
+                <option value="Partnership Deed (Indian Partnership Act)">Partnership Deed</option>
+                <option value="Employment Agreement">Employment Agreement</option>
+                <option value="General Power of Attorney">Power of Attorney</option>
+                <option value="Consumer Complaint (Consumer Protection Act 2019)">Consumer Complaint</option>
+                <option value="Mutual Consent Divorce Petition (Section 13B HMA)">Divorce Petition (Sec 13B HMA)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">2. Court / Forum & Jurisdiction</label>
+              <input id="draft-court" type="text" placeholder="e.g., Hon'ble Judicial Magistrate First Class, Bengaluru" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Petitioner / Sender</label>
+                <input id="draft-party1" type="text" placeholder="e.g., Rajesh Kumar" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Respondent / Noticee</label>
+                <input id="draft-party2" type="text" placeholder="e.g., M/s Orion Traders" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">3. Key Facts, Dates & Relief Claimed</label>
+              <textarea id="draft-facts" rows="5" placeholder="Describe the transaction, dates, cheque/invoice numbers, cause of action, and exact relief sought..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+            </div>
+
+            <button onclick="generateLegalDraft()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm shadow transition">
+              Generate Structured Indian Legal Draft
+            </button>
+          </div>
+
+          <!-- Right Output Editor -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col">
+            <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50 rounded-t-xl">
+              <div class="text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded border border-amber-300">
+                ⚠️ AI DRAFT — REQUIRES ADVOCATE VERIFICATION BEFORE FILING
+              </div>
+              <div class="flex gap-2">
+                <button onclick="copyDraft()" class="px-3 py-1.5 text-xs font-medium bg-white border border-slate-300 rounded-lg hover:bg-slate-100">Copy</button>
+                <button onclick="exportDraftDoc()" class="px-3 py-1.5 text-xs font-medium bg-slate-900 text-white rounded-lg hover:bg-slate-800">Export .DOC</button>
+                <button onclick="window.print()" class="px-3 py-1.5 text-xs font-medium bg-amber-500 text-slate-950 font-semibold rounded-lg hover:bg-amber-400">Print / PDF</button>
+              </div>
+            </div>
+
+            <div id="missing-fields-banner" class="hidden px-4 py-2.5 bg-rose-50 border-b border-rose-200 text-xs text-rose-800"></div>
+
+            <div class="p-5 flex-1">
+              <textarea id="printable-draft" rows="20" class="w-full h-full legal-doc-paper text-sm text-slate-900 border border-slate-200 rounded-lg p-5 focus:outline-none focus:border-slate-500" placeholder="Your formatted Indian legal pleading or agreement will appear here..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: PDF JUDGMENT SUMMARISER -->
+      <div id="tab-pdf" class="tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">PDF Judgment Summariser & Page-Cited Q&A</h1>
+          <p class="text-sm text-slate-600">Upload any Supreme Court or High Court PDF judgment. Extracts page-indexed text locally in your browser.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center gap-4">
+            <input type="file" id="pdf-upload-input" accept="application/pdf" onchange="handlePdfUpload(event)" class="text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-800" />
+            <button onclick="loadSampleJudgment()" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200">
+              Load Sample SC Judgment (Arnesh Kumar v. State of Bihar)
+            </button>
+          </div>
+          <div id="pdf-status" class="text-xs text-slate-500">No judgment loaded yet. Upload a PDF or click the sample judgment button.</div>
+        </div>
+
+        <div id="pdf-analysis-grid" class="hidden grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-slate-900 border-b pb-2">Structured Judgment Brief</h3>
+            <div id="pdf-summary-output" class="text-sm text-slate-700 space-y-3 leading-relaxed"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-bold text-lg text-slate-900 border-b pb-2">Ask Questions from Uploaded PDF</h3>
+              <p class="text-xs text-slate-500 mt-1">Answers strictly reference extracted page numbers.</p>
+              <div id="pdf-qa-history" class="mt-4 space-y-3 max-h-80 overflow-y-auto text-sm"></div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t">
+              <input id="pdf-qa-input" type="text" placeholder="e.g., What guidelines were issued on arrest?" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              <button onclick="askPdfQuestion()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium">Ask</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: BARE ACT AI ASSISTANT -->
+      <div id="tab-bareact" class="tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Indian Bare Act AI Assistant</h1>
+          <p class="text-sm text-slate-600">Search sections across BNS 2023, BNSS 2023, BSA 2023, Constitution of India, CPC, Contract Act & more.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+          <select id="bareact-select" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="BNS 2023">Bharatiya Nyaya Sanhita, 2023 (BNS)</option>
+            <option value="BNSS 2023">Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS)</option>
+            <option value="BSA 2023">Bharatiya Sakshya Adhiniyam, 2023 (BSA)</option>
+            <option value="Constitution">Constitution of India (As amended)</option>
+            <option value="CPC 1908">Code of Civil Procedure, 1908</option>
+            <option value="Contract Act 1872">Indian Contract Act, 1872</option>
+          </select>
+          <input id="bareact-query" type="text" placeholder="Search section number or keyword (e.g., 318 cheating, 482 anticipatory bail, electronic evidence, Article 21)..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <button onclick="searchBareAct()" class="bg-slate-900 text-white px-5 py-2 rounded-lg text-sm font-semibold">Explain Section</button>
+        </div>
+
+        <div id="bareact-results" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB: CASE LAW RESEARCH -->
+      <div id="tab-caselaw" class="tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Indian Case Law Research Engine</h1>
+          <p class="text-sm text-slate-600">Verified landmark rulings with direct links to official eCourts / Indian Kanoon records.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+          <input id="caselaw-search" type="text" placeholder="Search by case name, citation, provision, or issue (e.g., Basic Structure, Section 65B, Bail, Article 14)..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <button onclick="renderCaseLaws()" class="bg-slate-900 text-white px-5 py-2 rounded-lg text-sm font-semibold">Search Judgments</button>
+        </div>
+
+        <div id="caselaw-list" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB: CASE MANAGEMENT -->
+      <div id="tab-cases" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Chambers Case & Docket Management</h1>
+            <p class="text-sm text-slate-600">Track clients, CNR / case numbers, court forums, and next hearing dates.</p>
+          </div>
+          <button onclick="toggleNewCaseModal()" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-semibold">+ Add New Case File</button>
+        </div>
+
+        <div id="new-case-form" class="hidden bg-white p-5 rounded-xl border border-slate-300 shadow-sm grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <input id="case-client" type="text" placeholder="Client Name" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input id="case-title" type="text" placeholder="Case Title (e.g., Sharma vs State)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input id="case-number" type="text" placeholder="Case / CNR No. (e.g., WP 1420/2026)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input id="case-court" type="text" placeholder="Court Name (e.g., High Court of Karnataka)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input id="case-date" type="date" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <button onclick="addNewCase()" class="bg-amber-500 text-slate-950 font-semibold rounded-lg px-4 py-2 text-sm">Save Case File</button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="p-4">Case Title & Client</th>
+                <th class="p-4">Case No.</th>
+                <th class="p-4">Court Forum</th>
+                <th class="p-4">Next Hearing</th>
+                <th class="p-4">Status</th>
+              </tr>
+            </thead>
+            <tbody id="cases-table-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: LAW STUDENT LEARNING MODE -->
+      <div id="tab-student" class="tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Law Student Exam & FILAC Learning Studio</h1>
+          <p class="text-sm text-slate-600">Generate university-ready 5/10/15-mark answers, FILAC case briefs, and test yourself with MCQs.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-900">University Exam Answer & FILAC Generator</h3>
+            <input id="student-topic" type="text" placeholder="Enter topic or case (e.g., Doctrine of Eclipse, Kesavananda Bharati, Mens Rea under BNS)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <div class="flex gap-2">
+              <select id="student-marks" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="5">5-Mark Short Note</option>
+                <option value="10" selected>10-Mark Analytical Answer</option>
+                <option value="15">15-Mark Long Essay + Case Laws</option>
+                <option value="FILAC">FILAC Case Brief Format</option>
+              </select>
+              <button onclick="generateStudentAnswer()" class="flex-1 bg-slate-900 text-white font-semibold rounded-lg px-4 py-2 text-sm">Generate Study Note</button>
+            </div>
+            <div id="student-output" class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-800 whitespace-pre-line min-h-[200px]">
+              Enter a constitutional, criminal, or contract law topic above to generate structured exam notes.
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-900">Quick CLAT / Judiciary Practice MCQ</h3>
+            <div id="mcq-container" class="space-y-4 text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: LEGAL RESEARCH CHATBOT -->
+      <div id="tab-chatbot" class="tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Indian Legal Research Assistant</h1>
+          <p class="text-sm text-slate-600">Ask questions on Indian statutes, procedure, and settled legal principles.</p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-[500px]">
+          <div id="chat-messages" class="flex-1 p-5 overflow-y-auto space-y-4 text-sm">
+            <div class="bg-slate-100 p-4 rounded-xl max-w-2xl">
+              <strong>NyayaAI Assistant:</strong> Namaste! Ask me about Indian statutes (e.g., <em>"What is Section 138 of the Negotiable Instruments Act?"</em>, <em>"Difference between Decree and Order under CPC"</em>, or <em>"Principles of Natural Justice"</em>).
+            </div>
+          </div>
+          <div class="p-4 border-t border-slate-200 flex gap-2">
+            <input id="chat-input" type="text" onkeypress="if(event.key==='Enter') sendLegalChat()" placeholder="Type your Indian legal query..." class="flex-1 border border-slate-300 rounded-lg px-3.5 py-2 text-sm" />
+            <button onclick="sendLegalChat()" class="bg-slate-900 text-white px-5 py-2 rounded-lg text-sm font-semibold">Ask AI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: SUBSCRIPTION & RAZORPAY BILLING -->
+      <div id="tab-billing" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Subscription & Razorpay Payments</h1>
+            <p class="text-sm text-slate-600">Upgrade via Razorpay UPI, Cards, or NetBanking. Automatic GST invoices generated on payment.</p>
+          </div>
+          <div id="billing-mode-pill" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+            Mode: Demo Simulation (Add Render URL in Admin Tab for Live Money)
+          </div>
+        </div>
+
+        <div id="workspace-pricing-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 mb-3">Payment & GST Invoice History</h3>
+          <div id="invoice-history" class="space-y-2 text-sm text-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- TAB: ADMIN & PAYMENT GATEWAY CONFIGURATION -->
+      <div id="tab-admin" class="tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">SaaS Admin & Live Razorpay Configuration</h1>
+          <p class="text-sm text-slate-600">Connect your deployed Render/Node.js backend URL here to switch from simulated checkout to live INR bank payouts.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 max-w-2xl">
+          <h3 class="font-bold text-lg text-slate-900">1. Connect Live Payment Backend (Render / Railway)</h3>
+          <p class="text-xs text-slate-600">
+            Paste your live backend URL (e.g., <code>https://nyayaai-payments.onrender.com</code>). Leave blank to keep testing in Demo Simulation Mode.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="admin-backend-url" type="url" placeholder="https://your-service.onrender.com" class="flex-1 border border-slate-300 rounded-lg px-3.5 py-2 text-sm" />
+            <button onclick="saveBackendUrl()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2 rounded-lg text-sm">
+              Save & Activate Live Mode
+            </button>
+          </div>
+          <div id="admin-url-status" class="text-xs font-medium text-emerald-700"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500 uppercase">Total SaaS Users</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">1,284</div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500 uppercase">Monthly Recurring Revenue</div>
+            <div class="text-2xl font-bold text-emerald-600 mt-1">₹4,82,500</div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500 uppercase">AI Drafts Generated</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">9,410</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ==================== STATE & CONFIGURATION ====================
+    let state = {
+      persona: 'lawyer',
+      billingCycle: 'monthly',
+      currentPlan: 'lawyer',
+      backendUrl: localStorage.getItem('nyaya_backend_url') || '',
+      pdfPages: [],
+      cases: [
+        { client: 'Rohan Deshmukh', title: 'Deshmukh vs Apex Builders Pvt Ltd', number: 'CC/412/2026', court: 'State Consumer Commission, Bengaluru', date: '2026-12-22', status: 'Arguments' },
+        { client: 'Meera Nair', title: 'Nair vs State of Karnataka', number: 'Crl.P 8821/2026', court: 'High Court of Karnataka', date: '2026-12-28', status: 'Notice Issued' },
+        { client: 'Kaveri Textiles', title: 'Kaveri Textiles vs Metro Logistics', number: 'OS 119/2026', court: 'Commercial Court, Bengaluru', date: '2027-01-06', status: 'Evidence' }
+      ],
+      invoices: [
+        { id: 'INV-2026-001', plan: 'Individual Lawyer Plan', amount: '₹589 (Incl. 18% GST)', date: '2026-12-01', status: 'Paid' }
+      ]
+    };
+
+    const PLANS = [
+      { id: 'free', name: 'Free Starter', monthly: 0, yearly: 0, desc: 'Basic Bare Act lookup & limited AI queries', features: ['5 AI queries / day', 'Basic Bare Act search', '1 PDF summary / month'] },
+      { id: 'student', name: 'Law Student', monthly: 99, yearly: 990, desc: 'FILAC briefs, exam answers & study notes', features: ['Unlimited FILAC briefs', '5/10/15-mark exam generator', 'MCQ practice & flashcards'] },
+      { id: 'lawyer', name: 'Individual Lawyer', monthly: 499, yearly: 4990, desc: 'Complete drafting, PDF AI & docket manager', features: ['All 17 Indian legal drafts', 'Unlimited PDF Judgment Q&A', 'Personal case management'] },
+      { id: 'firm', name: 'Law Firm', monthly: 1499, yearly: 14990, desc: 'Multi-advocate chambers & shared dockets', features: ['Up to 10 team seats', 'Shared client & case files', 'Priority Bare Act & RAG search'] },
+      { id: 'premium', name: 'Senior Chambers Pro', monthly: 2999, yearly: 29990, desc: 'Unlimited chambers usage & priority support', features: ['Unlimited seats & drafts', 'Dedicated account onboarding', 'Custom chamber templates'] }
+    ];
+
+    const PERSONAS = {
+      lawyer: { name: 'Adv. Aarav Sharma', subtitle: 'High Court & District Litigation Workspace • BNS/BNSS/BSA 2023 Compliant', defaultTab: 'dashboard' },
+      firm: { name: 'LexIndia Partners LLP', subtitle: 'Managing Partner View • 8 Active Associates • Shared Chambers', defaultTab: 'cases' },
+      student: { name: 'Ananya Verma (4th Yr BA LL.B)', subtitle: 'NLSIU Exam & Moot Court Prep Studio • FILAC Mode Active', defaultTab: 'student' },
+      consultant: { name: 'Vikramaditya Rao (Corporate Counsel)', subtitle: 'Commercial Contracts, Compliance & Arbitration Desk', defaultTab: 'drafting' },
+      admin: { name: 'Platform Administrator', subtitle: 'SaaS Operations, Razorpay Gateway & Revenue Analytics', defaultTab: 'admin' }
+    };
+
+    // ==================== NAVIGATION & PERSONAS ====================
+    function switchView(viewName) {
+      document.getElementById('view-landing').classList.add('hidden');
+      document.getElementById('view-legal-info').classList.add('hidden');
+      document.getElementById('view-workspace').classList.add('hidden');
+      document.getElementById('view-' + viewName).classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function scrollToSection(id) {
+      switchView('landing');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
+    }
+
+    function selectTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-amber-500', 'text-slate-950', 'font-semibold');
+          btn.classList.remove('hover:bg-slate-800');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-semibold');
+          btn.classList.add('hover:bg-slate-800');
+        }
+      });
+    }
+
+    function switchPersona(role) {
+      state.persona = role;
+      const info = PERSONAS[role];
+      document.getElementById('sidebar-user-name').textContent = info.name;
+      document.getElementById('dash-welcome').textContent = 'Welcome back, ' + info.name;
+      document.getElementById('dash-subtitle').textContent = info.subtitle;
+      switchView('workspace');
+      selectTab(info.defaultTab);
+    }
+
+    // ==================== PRICING & LIVE RAZORPAY CHECKOUT ====================
+    function setBillingCycle(cycle) {
+      state.billingCycle = cycle;
+      document.getElementById('bill-monthly-btn').className = cycle === 'monthly'
+        ? 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+        : 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+      document.getElementById('bill-yearly-btn').className = cycle === 'yearly'
+        ? 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+        : 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+      renderPricingCards();
+    }
+
+    function renderPricingCards() {
+      const landingGrid = document.getElementById('pricing-cards-container');
+      const workspaceGrid = document.getElementById('workspace-pricing-grid');
+
+      const buildCard = (plan, compact) => {
+        const price = state.billingCycle === 'monthly' ? plan.monthly : plan.yearly;
+        const isCurrent = state.currentPlan === plan.id;
+        return `
+          <div class="bg-white rounded-2xl border ${isCurrent ? 'border-amber-500 ring-2 ring-amber-500/30' : 'border-slate-200'} p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900">${plan.name}</span>
+                ${isCurrent ? '<span class="text-[10px] font-bold uppercase bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Active</span>' : ''}
+              </div>
+              <div class="mt-3">
+                <span class="text-2xl font-bold text-slate-900">₹${price}</span>
+                <span class="text-xs text-slate-500">/${state.billingCycle === 'monthly' ? 'mo' : 'yr'} + GST</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-2">${plan.desc}</p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                ${plan.features.map(f => `<li>✓ ${f}</li>`).join('')}
+              </ul>
+            </div>
+            <button onclick="initiateRazorpayPlan('${plan.id}')" class="mt-5 w-full py-2.5 rounded-xl text-xs font-semibold transition ${isCurrent ? 'bg-slate-100 text-slate-600' : 'bg-slate-900 hover:bg-slate-800 text-white'}">
+              ${isCurrent ? 'Current Active Plan' : (price === 0 ? 'Switch to Free' : 'Pay with Razorpay')}
+            </button>
+          </div>
+        `;
+      };
+
+      if (landingGrid) landingGrid.innerHTML = PLANS.map(p => buildCard(p, false)).join('');
+      if (workspaceGrid) workspaceGrid.innerHTML = PLANS.map(p => buildCard(p, true)).join('');
+    }
+
+    async function initiateRazorpayPlan(planId) {
+      const plan = PLANS.find(p => p.id === planId);
+      if (!plan) return;
+      const basePrice = state.billingCycle === 'monthly' ? plan.monthly : plan.yearly;
+
+      if (basePrice === 0) {
+        activatePlanLocally(plan, 0, 'FREE-SWITCH');
+        return;
+      }
+
+      // If Admin configured a live Render/Node backend URL, execute REAL Razorpay Checkout
+      if (state.backendUrl) {
+        try {
+          const cleanUrl = state.backendUrl.replace(/\/$/, '');
+          const orderRes = await fetch(`${cleanUrl}/api/create-order`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              planId: plan.id,
+              billingCycle: state.billingCycle,
+              userId: 'user_' + state.persona
+            })
+          });
+          const orderData = await orderRes.json();
+          if (!orderRes.ok) throw new Error(orderData.error || 'Failed to create order');
+
+          const options = {
+            key: orderData.keyId,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            name: 'NyayaAI LegalTech',
+            description: `${plan.name} (${state.billingCycle.toUpperCase()}) + 18% GST`,
+            order_id: orderData.orderId,
+            theme: { color: '#0f172a' },
+            handler: async function (response) {
+              const verifyRes = await fetch(`${cleanUrl}/api/verify-payment`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature,
+                  userId: 'user_' + state.persona,
+                  planId: plan.id,
+                  billingCycle: state.billingCycle
+                })
+              });
+              const verifyData = await verifyRes.json();
+              if (verifyData.verified) {
+                activatePlanLocally(plan, basePrice, response.razorpay_payment_id);
+                alert(`Payment Verified! Payment ID: ${response.razorpay_payment_id}`);
+              } else {
+                alert('Signature verification failed. Contact support with ID: ' + response.razorpay_payment_id);
+              }
+            }
+          };
+          const rzp = new window.Razorpay(options);
+          rzp.open();
+        } catch (err) {
+          alert('Live Backend Connection Error: ' + err.message + '\nCheck your Render URL in the Admin & Payment Config tab.');
+        }
+      } else {
+        // Simulated Razorpay Checkout when no backend URL is set yet
+        const totalWithGst = Math.round(basePrice * 1.18);
+        const proceed = confirm(
+          `[RAZORPAY DEMO CHECKOUT]\n\nPlan: ${plan.name} (${state.billingCycle})\nBase: ₹${basePrice} + 18% GST = ₹${totalWithGst}\n\n(Tip: Add your Render backend URL in the Admin tab to process real UPI/Card payments.)\n\nClick OK to simulate successful payment:`
+        );
+        if (proceed) {
+          activatePlanLocally(plan, basePrice, 'pay_demo_' + Math.floor(100000 + Math.random() * 900000));
+        }
+      }
+    }
+
+    function activatePlanLocally(plan, basePrice, paymentId) {
+      state.currentPlan = plan.id;
+      const totalWithGst = Math.round(basePrice * 1.18);
+      document.getElementById('sidebar-plan-badge').textContent = `${plan.name} • ₹${basePrice}/${state.billingCycle === 'monthly' ? 'mo' : 'yr'}`;
+      document.getElementById('stat-plan').textContent = plan.name;
+
+      state.invoices.unshift({
+        id: 'INV-' + new Date().getFullYear() + '-' + String(state.invoices.length + 1).padStart(3, '0'),
+        plan: `${plan.name} (${state.billingCycle}) [Ref: ${paymentId}]`,
+        amount: `₹${totalWithGst} (Incl. 18% GST)`,
+        date: new Date().toISOString().slice(0, 10),
+        status: 'Paid'
+      });
+
+      renderPricingCards();
+      renderInvoices();
+      switchView('workspace');
+      selectTab('billing');
+    }
+
+    function renderInvoices() {
+      const container = document.getElementById('invoice-history');
+      container.innerHTML = state.invoices.map(inv => `
+        <div class="flex flex-wrap items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200 gap-2">
+          <div>
+            <span class="font-semibold text-slate-900">${inv.id}</span> — ${inv.plan}
+            <div class="text-xs text-slate-500">Date: ${inv.date}</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-semibold text-slate-900">${inv.amount}</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">${inv.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveBackendUrl() {
+      const url = document.getElementById('admin-backend-url').value.trim();
+      state.backendUrl = url;
+      localStorage.setItem('nyaya_backend_url', url);
+      updateGatewayStatusUI();
+      alert(url ? 'Live Render Backend URL saved! Razorpay buttons will now connect to your live server.' : 'Cleared backend URL. Reverted to Demo Simulation Mode.');
+    }
+
+    function updateGatewayStatusUI() {
+      const input = document.getElementById('admin-backend-url');
+      const statusText = document.getElementById('admin-url-status');
+      const pill = document.getElementById('billing-mode-pill');
+      const dashStat = document.getElementById('stat-gateway');
+
+      if (input) input.value = state.backendUrl;
+      if (state.backendUrl) {
+        if (statusText) statusText.textContent = '● Live Payment Server Connected: ' + state.backendUrl;
+        if (pill) {
+          pill.textContent = 'Mode: LIVE RAZORPAY PAYMENTS ACTIVE';
+          pill.className = 'text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300';
+        }
+        if (dashStat) dashStat.textContent = 'LIVE Razorpay Connected';
+      } else {
+        if (statusText) statusText.textContent = 'Currently in Demo Simulation Mode (No backend URL configured).';
+        if (pill) {
+          pill.textContent = 'Mode: Demo Simulation (Add Render URL in Admin Tab for Live Money)';
+          pill.className = 'text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+        }
+        if (dashStat) dashStat.textContent = 'Demo Simulation Mode';
+      }
+    }
+
+    // ==================== AI LEGAL DOCUMENT DRAFTING ====================
+    function generateLegalDraft() {
+      const docType = document.getElementById('draft-type').value;
+      const court = document.getElementById('draft-court').value.trim();
+      const party1 = document.getElementById('draft-party1').value.trim();
+      const party2 = document.getElementById('draft-party2').value.trim();
+      const facts = document.getElementById('draft-facts').value.trim();
+
+      const missing = [];
+      if (!court) missing.push('Court / Forum Name');
+      if (!party1) missing.push('Petitioner / Sender Name');
+      if (!party2) missing.push('Respondent / Noticee Name');
+      if (!facts) missing.push('Material Facts & Dates');
+
+      const banner = document.getElementById('missing-fields-banner');
+      if (missing.length > 0) {
+        banner.classList.remove('hidden');
+        banner.innerHTML = `<strong>Missing Particulars Highlighted:</strong> Please verify and fill placeholders for: ${missing.join(', ')}.`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+      const p1 = party1 || '[NAME OF PETITIONER / SENDER]';
+      const p2 = party2 || '[NAME OF RESPONDENT / NOTICEE]';
+      const forum = court || '[NAME OF HON’BLE COURT / FORUM]';
+      const factBlock = facts || '[INSERT CHRONOLOGICAL FACTS, DATES, TRANSACTION DETAILS, AND CAUSE OF ACTION]';
+
+      const draftText = `====================================================================
+[AI-GENERATED FIRST DRAFT — REQUIRES ADVOCATE REVIEW BEFORE FILING]
+====================================================================
+
+IN THE ${forum.toUpperCase()}
+
+IN THE MATTER OF:
+${p1}                                        ... PETITIONER / SENDER
+VERSUS
+${p2}                                        ... RESPONDENT / NOTICEE
+
+SUBJECT: ${docType.toUpperCase()}
+
+MOST RESPECTFULLY SHOWETH:
+
+1. That the Petitioner/Sender, ${p1}, is a law-abiding citizen/entity residing/carrying on business at [INSERT COMPLETE ADDRESS WITH PINCODE], and is competent to institute the present proceedings.
+
+2. That the Respondent/Noticee, ${p2}, is residing/carrying on business at [INSERT RESPONDENT ADDRESS], and is liable for the acts and omissions detailed hereinbelow.
+
+3. BRIEF FACTS & CAUSE OF ACTION:
+${factBlock}
+
+4. APPLICABLE STATUTORY PROVISIONS:
+That the present ${docType} is governed by the applicable provisions of Indian law, including the Bharatiya Nyaya Sanhita, 2023 / Bharatiya Nagarik Suraksha Sanhita, 2023 / Code of Civil Procedure, 1908 / Negotiable Instruments Act, 1881 (as applicable to the cause of action above), and is well within the prescribed period of limitation under the Limitation Act, 1963.
+
+5. JURISDICTION:
+That the cause of action arose within the territorial and pecuniary jurisdiction of this Hon'ble Forum, and the requisite court fee / stamp duty has been duly affixed.
+
+6. PRAYER / RELIEF SOUGHT:
+In view of the facts and circumstances stated hereinabove, it is most respectfully prayed that this Hon'ble Forum / Noticee may be pleased to:
+(a) Grant the relief sought in terms of the facts stated in Paragraph 3 hereinabove;
+(b) Award costs of the present proceedings in favour of the Petitioner/Sender; and
+(c) Pass such other or further orders as may be deemed fit and proper in the interest of justice.
+
+PLACE: [INSERT CITY]
+DATE: ${today}
+
+THROUGH COUNSEL:
+[NAME OF ADVOCATE]
+Enrolment No.: [STATE BAR COUNCIL ENROLMENT NO.]
+Chamber Address & Contact Details
+
+VERIFICATION:
+I, ${p1}, the Petitioner/Deponent above named, do hereby verify that the contents of Paragraphs 1 to 5 are true and correct to my personal knowledge and belief, and Paragraph 6 is based on legal advice believed to be true.
+
+Verified at [CITY] on this ${today}.
+                                                        DEPONENT / PETITIONER`;
+
+      document.getElementById('printable-draft').value = draftText;
+    }
+
+    function copyDraft() {
+      const txt = document.getElementById('printable-draft').value;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt);
+      alert('Draft copied to clipboard.');
+    }
+
+    function exportDraftDoc() {
+      const content = document.getElementById('printable-draft').value;
+      if (!content) {
+        alert('Generate a draft first before exporting.');
+        return;
+      }
+      const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Legal Draft</title></head><body style='font-family:Times New Roman; font-size:12pt; white-space:pre-wrap;'>";
+      const footer = "</body></html>";
+      const blob = new Blob(['﻿', header + content.replace(/\n/g, '<br/>') + footer], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'NyayaAI_Legal_Draft.doc';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ==================== PDF JUDGMENT SUMMARISER ====================
+    async function handlePdfUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('pdf-status');
+      statusEl.textContent = 'Extracting text page-by-page from ' + file.name + '...';
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        state.pdfPages = [];
+        for (let i = 1; i <= Math.min(pdf.numPages, 25); i++) {
+          const page = await pdf.getPage(i);
+          const textContent = await page.getTextContent();
+          const pageText = textContent.items.map(item => item.str).join(' ');
+          state.pdfPages.push({ page: i, text: pageText });
+        }
+        statusEl.textContent = `Loaded "${file.name}" (${pdf.numPages} pages total; ${state.pdfPages.length} pages indexed).`;
+        renderPdfBrief(file.name);
+      } catch (err) {
+        statusEl.textContent = 'Error reading PDF: ' + err.message;
+      }
+    }
+
+    function loadSampleJudgment() {
+      state.pdfPages = [
+        { page: 1, text: 'IN THE SUPREME COURT OF INDIA. CRIMINAL APPELLATE JURISDICTION. Arnesh Kumar vs. State of Bihar & Anr. (2014) 8 SCC 273. Appeal arising out of SLP (Crl.) No. 9127 of 2013. Bench: Chandramauli Kr. Prasad, Pinaki Chandra Ghose, JJ.' },
+        { page: 2, text: 'Facts: The petitioner apprehends arrest in a case under Section 498-A of the Indian Penal Code and Section 4 of the Dowry Prohibition Act, 1961. Marriage was solemnized on 1st July, 2007. Allegations of demand of Rs. 8 Lakhs, a Maruti car, and an air-conditioner were made.' },
+        { page: 3, text: 'Legal Issue & Ratio Decidendi: Whether police officers can automatically arrest an accused upon registration of an offence under Section 498-A IPC punishable with imprisonment up to 7 years. Held: Arrest brings humiliation, curtails freedom and casts scars forever. Police must satisfy parameters under Section 41(1)(b) CrPC (now Section 35 BNSS 2023).' },
+        { page: 4, text: 'Mandatory Directions: (1) All State Governments to instruct police officers not to automatically arrest when a case under Section 498-A IPC is registered. (2) Police officer shall record reasons in writing before arrest. (3) Notice of appearance under Section 41-A CrPC (Section 35(3) BNSS) must be served within two weeks. Failure renders officer liable for departmental action and contempt of court.' }
+      ];
+      document.getElementById('pdf-status').textContent = 'Loaded Sample Judgment: Arnesh Kumar v. State of Bihar (4 Pages Indexed).';
+      renderPdfBrief('Arnesh Kumar v. State of Bihar (2014) 8 SCC 273');
+    }
+
+    function renderPdfBrief(title) {
+      document.getElementById('pdf-analysis-grid').classList.remove('hidden');
+      const p1 = state.pdfPages[0]?.text || '';
+      const p2 = state.pdfPages[1]?.text || p1;
+      const p3 = state.pdfPages[2]?.text || p1;
+      const p4 = state.pdfPages[state.pdfPages.length - 1]?.text || p1;
+
+      document.getElementById('pdf-summary-output').innerHTML = `
+        <div><strong>Document:</strong> ${title}</div>
+        <div><strong>1. Title & Coram [Page 1]:</strong> ${p1.slice(0, 260)}...</div>
+        <div><strong>2. Facts of the Case [Page 2]:</strong> ${p2.slice(0, 280)}...</div>
+        <div><strong>3. Legal Issue & Court Analysis [Page 3]:</strong> ${p3.slice(0, 280)}...</div>
+        <div><strong>4. Final Judgment & Directions [Page ${state.pdfPages.length}]:</strong> ${p4.slice(0, 300)}...</div>
+      `;
+      document.getElementById('pdf-qa-history').innerHTML = `
+        <div class="p-3 bg-slate-100 rounded-lg text-xs">Judgment indexed across ${state.pdfPages.length} page(s). Ask any question below to retrieve page-cited excerpts.</div>
+      `;
+    }
+
+    function askPdfQuestion() {
+      const q = document.getElementById('pdf-qa-input').value.trim();
+      if (!q || state.pdfPages.length === 0) return;
+
+      const keywords = q.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+      let bestPage = state.pdfPages[0];
+      let bestScore = -1;
+
+      state.pdfPages.forEach(p => {
+        const lower = p.text.toLowerCase();
+        const score = keywords.reduce((acc, kw) => acc + (lower.includes(kw) ? 1 : 0), 0);
+        if (score > bestScore) {
+          bestScore = score;
+          bestPage = p;
+        }
+      });
+
+      const history = document.getElementById('pdf-qa-history');
+      history.innerHTML += `
+        <div class="p-2.5 rounded-lg bg-slate-900 text-white text-xs"><strong>You:</strong> ${q}</div>
+        <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-slate-800">
+          <strong>Answer [Page ${bestPage.page}]:</strong> Based on Page ${bestPage.page} of the uploaded judgment: "${bestPage.text.slice(0, 340)}..."
+        </div>
+      `;
+      document.getElementById('pdf-qa-input').value = '';
+      history.scrollTop = history.scrollHeight;
+    }
+
+    // ==================== BARE ACT AI & CASE LAW ====================
+    const BARE_ACT_DB = [
+      { act: 'BNS 2023', sec: 'Section 318 — Cheating', old: 'Replaced Section 415 / 420 IPC', summary: 'Whoever, by deceiving any person, fraudulently or dishonestly induces the person so deceived to deliver any property to any person, or to consent that any person shall retain any property, commits cheating. Cheating and dishonestly inducing delivery of property is punishable with imprisonment up to 7 years and fine.', example: 'A sells fake gold bars to B by intentionally misrepresenting them as hallmarked 24K gold to induce payment.' },
+      { act: 'BNSS 2023', sec: 'Section 482 — Direction for grant of bail to person apprehending arrest (Anticipatory Bail)', old: 'Replaced Section 438 CrPC, 1973', summary: 'When any person has reason to believe that they may be arrested on an accusation of having committed a non-bailable offence, they may apply to the High Court or the Court of Session for a direction that in the event of such arrest, they shall be released on bail.', example: 'A business partner accused in a commercial dispute files for pre-arrest protection before the Sessions Court.' },
+      { act: 'BSA 2023', sec: 'Section 63 — Admissibility of Electronic Records', old: 'Replaced Section 65B of Indian Evidence Act, 1872', summary: 'Any information contained in an electronic record printed on paper, stored, recorded, or copied in optical or magnetic media or semiconductor memory shall be deemed a document if accompanied by a valid certificate signed by the person in charge of the device and an expert.', example: 'Submitting WhatsApp chats or CCTV footage in court accompanied by a Section 63(4) BSA certificate.' },
+      { act: 'Constitution', sec: 'Article 21 — Protection of Life and Personal Liberty', old: 'In force since 26 Jan 1950 (Expanded by judicial interpretation)', summary: 'No person shall be deprived of his life or personal liberty except according to procedure established by law. Includes right to dignity, speedy trial, privacy (Puttaswamy), and legal aid.', example: 'Challenging unlawful detention or arbitrary state action via Writ Petition under Article 32 or 226.' }
+    ];
+
+    function searchBareAct() {
+      const act = document.getElementById('bareact-select').value;
+      const q = document.getElementById('bareact-query').value.toLowerCase();
+      const matches = BARE_ACT_DB.filter(item =>
+        (item.act === act || !q) &&
+        (!q || item.sec.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.old.toLowerCase().includes(q))
+      );
+      const list = matches.length ? matches : BARE_ACT_DB;
+      document.getElementById('bareact-results').innerHTML = list.map(item => `
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-slate-900">${item.act}: ${item.sec}</span>
+            <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded font-medium">${item.old}</span>
+          </div>
+          <p class="text-sm text-slate-700">${item.summary}</p>
+          <div class="text-xs bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-amber-950"><strong>Practical Illustration:</strong> ${item.example}</div>
+        </div>
+      `).join('');
+    }
+
+    const CASE_LAWS = [
+      { title: 'Kesavananda Bharati v. State of Kerala', citation: '(1973) 4 SCC 225', court: 'Supreme Court of India (13-Judge Bench)', principle: 'Parliament can amend any part of the Constitution under Article 368, provided it does not alter or destroy the Basic Structure of the Constitution.', link: 'https://indiankanoon.org/doc/257876/' },
+      { title: 'Justice K.S. Puttaswamy (Retd.) v. Union of India', citation: '(2017) 10 SCC 1', court: 'Supreme Court of India (9-Judge Bench)', principle: 'Right to Privacy is a fundamental right intrinsic to Article 21 and Part III of the Constitution of India.', link: 'https://indiankanoon.org/doc/91938676/' },
+      { title: 'Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal', citation: '(2020) 7 SCC 1', court: 'Supreme Court of India', principle: 'Certificate under Section 65B(4) Evidence Act (now Section 63 BSA 2023) is a mandatory condition precedent for secondary electronic evidence.', link: 'https://indiankanoon.org/doc/172105947/' }
+    ];
+
+    function renderCaseLaws() {
+      const q = (document.getElementById('caselaw-search')?.value || '').toLowerCase();
+      const filtered = CASE_LAWS.filter(c => !q || c.title.toLowerCase().includes(q) || c.principle.toLowerCase().includes(q) || c.citation.toLowerCase().includes(q));
+      document.getElementById('caselaw-list').innerHTML = filtered.map(c => `
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900">${c.title}</h3>
+            <span class="text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded">${c.citation}</span>
+          </div>
+          <div class="text-xs text-slate-500">${c.court}</div>
+          <p class="text-sm text-slate-700"><strong>Ratio Decidendi:</strong> ${c.principle}</p>
+          <a href="${c.link}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-slate-900 underline hover:text-amber-700">View Full Judgment on Indian Kanoon ↗</a>
+        </div>
+      `).join('');
+    }
+
+    // ==================== CASE MANAGEMENT ====================
+    function renderCases() {
+      const tbody = document.getElementById('cases-table-body');
+      const dashList = document.getElementById('dashboard-hearings-list');
+      document.getElementById('stat-cases').textContent = state.cases.length;
+
+      tbody.innerHTML = state.cases.map(c => `
+        <tr>
+          <td class="p-4"><div class="font-semibold text-slate-900">${c.title}</div><div class="text-xs text-slate-500">Client: ${c.client}</div></td>
+          <td class="p-4 text-xs font-mono">${c.number}</td>
+          <td class="p-4 text-xs">${c.court}</td>
+          <td class="p-4 text-xs font-semibold">${c.date}</td>
+          <td class="p-4"><span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 font-medium">${c.status}</span></td>
+        </tr>
+      `).join('');
+
+      dashList.innerHTML = state.cases.map(c => `
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="font-semibold text-slate-900">${c.title}</div>
+            <div class="text-xs text-slate-500">${c.court} • ${c.number}</div>
+          </div>
+          <span class="text-xs font-semibold bg-amber-100 text-amber-900 px-2.5 py-1 rounded">${c.date}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleNewCaseModal() {
+      document.getElementById('new-case-form').classList.toggle('hidden');
+    }
+
+    function addNewCase() {
+      const client = document.getElementById('case-client').value.trim();
+      const title = document.getElementById('case-title').value.trim();
+      const number = document.getElementById('case-number').value.trim();
+      const court = document.getElementById('case-court').value.trim();
+      const date = document.getElementById('case-date').value;
+      if (!client || !title) { alert('Enter client and case title.'); return; }
+      state.cases.unshift({ client, title, number: number || 'TBD', court: court || 'District Court', date: date || '2027-01-15', status: 'Fresh Filing' });
+      renderCases();
+      toggleNewCaseModal();
+    }
+
+    // ==================== STUDENT FILAC & CHATBOT ====================
+    function generateStudentAnswer() {
+      const topic = document.getElementById('student-topic').value.trim() || 'Doctrine of Basic Structure';
+      const mode = document.getElementById('student-marks').value;
+      const out = document.getElementById('student-output');
+
+      if (mode === 'FILAC') {
+        out.textContent = `FILAC CASE BRIEF: ${topic.toUpperCase()}
+
+F — FACTS: The petitioner challenged the constitutional/statutory validity of state action affecting fundamental rights.
+
+I — ISSUES: Whether the impugned provision violates Part III or the core framework of Indian law.
+
+L — LAW: Articles 13, 14, 21, and 368 of the Constitution of India; relevant provisions of BNS/BNSS 2023.
+
+A — ANALYSIS: The Hon'ble Court balanced legislative competence against constitutional limitations, holding that executive or legislative power cannot abrogate essential safeguards.
+
+C — CONCLUSION: The principle was settled in favour of constitutional supremacy and procedural fairness.`;
+      } else {
+        out.textContent = `[${mode}-MARK UNIVERSITY EXAM ANSWER: ${topic.toUpperCase()}]
+
+1. INTRODUCTION:
+${topic} is a foundational doctrine in Indian jurisprudence ensuring rule of law and substantive justice.
+
+2. STATUTORY & CONSTITUTIONAL BASIS:
+Rooted in the Constitution of India and interpreted consistently by the Hon'ble Supreme Court of India.
+
+3. ESSENTIAL ELEMENTS:
+• Legality and procedural fairness
+• Non-arbitrariness under Article 14
+• Proportionality and judicial review
+
+4. LANDMARK PRECEDENTS:
+• Kesavananda Bharati v. State of Kerala (1973)
+• Maneka Gandhi v. Union of India (1978)
+
+5. CONCLUSION:
+Thus, ${topic} acts as an indispensable check against arbitrary exercise of power.`;
+      }
+    }
+
+    function renderMcqs() {
+      const mcqs = [
+        { q: '1. Which legislation replaced the Indian Evidence Act, 1872?', opts: ['Bharatiya Nyaya Sanhita, 2023', 'Bharatiya Sakshya Adhiniyam, 2023', 'Bharatiya Nagarik Suraksha Sanhita, 2023'], ans: 1 },
+        { q: '2. Anticipatory bail is governed under which section of BNSS, 2023?', opts: ['Section 482 BNSS', 'Section 318 BNSS', 'Section 173 BNSS'], ans: 0 }
+      ];
+      document.getElementById('mcq-container').innerHTML = mcqs.map((m, idx) => `
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-semibold text-slate-900">${m.q}</div>
+          <div class="space-y-1">
+            ${m.opts.map((o, oIdx) => `
+              <button onclick="alert(${oIdx === m.ans} ? 'Correct!' : 'Incorrect — review the bare act section.')" class="block w-full text-left px-3 py-1.5 rounded bg-white border border-slate-200 hover:border-slate-900 text-xs">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function sendLegalChat() {
+      const input = document.getElementById('chat-input');
+      const q = input.value.trim();
+      if (!q) return;
+      const box = document.getElementById('chat-messages');
+      box.innerHTML += `<div class="bg-slate-900 text-white p-3.5 rounded-xl max-w-xl ml-auto">${q}</div>`;
+
+      let reply = 'Under settled Indian legal principles, please verify the exact statutory provision and limitation period. You can use the Bare Act Assistant tab to inspect BNS/BNSS/BSA 2023 sections or the Case Law Research tab for verified citations.';
+      const ql = q.toLowerCase();
+      if (ql.includes('138')) {
+        reply = '<strong>Section 138, Negotiable Instruments Act, 1881:</strong> Dishonour of cheque for insufficiency of funds. Key statutory timelines: (1) Cheque presented within 3 months; (2) Demand notice sent within 30 days of bank return memo; (3) Drawer gets 15 days to pay; (4) Criminal complaint filed before JMFC within 30 days of expiry of the 15-day notice period.';
+      } else if (ql.includes('decree') || ql.includes('order')) {
+        reply = '<strong>Decree vs. Order (CPC, 1908):</strong> A <em>Decree</em> (Section 2(2) CPC) is the formal expression of an adjudication conclusively determining the rights of parties in a suit (preliminary or final), and is generally appealable under Section 96 CPC. An <em>Order</em> (Section 2(14) CPC) is the formal expression of any decision of a Civil Court which is not a decree, and is appealable only if enumerated under Section 104 / Order XLIII Rule 1 CPC.';
+      } else if (ql.includes('natural justice')) {
+        reply = '<strong>Principles of Natural Justice:</strong> Comprises two core pillars in Indian administrative & constitutional law: (1) <em>Nemo judex in causa sua</em> (Rule against bias) and (2) <em>Audi alteram partem</em> (Right to a fair hearing). Landmark authority: <em>Maneka Gandhi v. Union of India</em>, AIR 1978 SC 597.';
+      }
+
+      box.innerHTML += `<div class="bg-slate-100 p-4 rounded-xl max-w-2xl text-slate-800">${reply}</div>`;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // ==================== INITIALIZATION ====================
+    renderPricingCards();
+    renderInvoices();
+    renderCases();
+    searchBareAct();
+    renderCaseLaws();
+    renderMcqs();
+    updateGatewayStatusUI();
+  </script>
+</body>
+</html>
